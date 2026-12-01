@@ -426,9 +426,9 @@
         vscode-extensions.vadimcn.vscode-lldb.adapter
 
         # Haskell
-        haskellPackages.ghc
-        haskellPackages.haskell-debug-adapter
-        haskellPackages.ghci-dap
+        pkgs-stable.haskellPackages.ghc
+        pkgs-stable.haskellPackages.haskell-debug-adapter
+        pkgs-stable.haskellPackages.ghci-dap
 
         # .NET
         netcoredbg
@@ -471,8 +471,8 @@
       ]
       ++ lib.optionals profile.extendedTools [
         # Haskell
-        fourmolu
-        haskellPackages.cabal-fmt
+        pkgs-stable.fourmolu
+        pkgs-stable.haskellPackages.cabal-fmt
 
         # Kotlin
         ktlint
@@ -528,7 +528,7 @@
         golangci-lint
 
         # Haskell
-        hlint
+        pkgs-stable.hlint
 
         # PHP
         # phpPackages.php-codesniffer
