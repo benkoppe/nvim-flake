@@ -2,6 +2,7 @@
   config,
   options,
   pkgs,
+  pkgs-stable,
   self,
   llm-pkgs,
   wlib,
@@ -480,7 +481,7 @@
         rubocop
 
         # SQL
-        sqlfluff
+        pkgs-stable.sqlfluff
 
         # OCaml
         ocamlPackages.ocamlformat
@@ -536,7 +537,7 @@
         ktlint
 
         # SQL
-        sqlfluff
+        pkgs-stable.sqlfluff
       ];
   };
 
