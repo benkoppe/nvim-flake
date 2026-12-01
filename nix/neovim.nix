@@ -427,7 +427,7 @@
 
         # Haskell
         haskellPackages.ghc
-        (haskell.lib.justStaticExecutables haskellPackages.haskell-debug-adapter)
+        haskellPackages.haskell-debug-adapter
         haskellPackages.ghci-dap
 
         # .NET
