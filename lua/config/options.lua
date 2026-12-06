@@ -30,7 +30,7 @@ opt.jumpoptions = "view"
 opt.laststatus = 3
 opt.linebreak = true
 opt.list = true
-opt.listchars = { tab = "> ", nbsp = "+" } -- default minus `trail:-`
+opt.listchars = { tab = "→ ", trail = "·", nbsp = "+" } -- inspired by vscode
 opt.mouse = "a"
 opt.number = true
 opt.pumblend = 10
