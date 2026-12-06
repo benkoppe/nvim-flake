@@ -78,32 +78,28 @@ opt.winminwidth = 5
 opt.wrap = false
 
 -- Clipboard
-if vim.env.SSH_CONNECTION then
-	if vim.env.TMUX then
-		-- tmux can handle both directions
-		vim.o.clipboard = "unnamedplus"
-		vim.g.clipboard = "tmux"
-	elseif vim.env.HERDR_ENV then
-		-- Herdr remote:
-		--   yank -> local machine clipboard via OSC52
-		--   paste -> normal Neovim register
-		vim.o.clipboard = ""
+local over_ssh = vim.env.SSH_CONNECTION ~= nil
+local has_system_clipboard = vim.fn.has("mac") == 1
+	or vim.env.DISPLAY ~= nil
+	or vim.env.WAYLAND_DISPLAY ~= nil
 
-		local osc52_copy = require("vim.ui.clipboard.osc52").copy("+")
-
-		vim.api.nvim_create_autocmd("TextYankPost", {
-			callback = function()
-				if vim.v.event.operator == "y" then
-					osc52_copy(vim.v.event.regcontents, vim.v.event.regtype)
-				end
-			end,
-		})
-	else
-		-- Raw SSH: use OSC52 as the clipboard provider
-		vim.o.clipboard = "unnamedplus"
-		vim.g.clipboard = "osc52"
-	end
-else
-	-- Local
+if has_system_clipboard and not over_ssh then
 	vim.o.clipboard = "unnamedplus"
+elseif vim.env.TMUX then
+	vim.o.clipboard = "unnamedplus"
+	vim.g.clipboard = "tmux"
+elseif vim.env.HERDR_ENV or vim.env.REX_BLOCK then
+	-- Herdr and Rex accept OSC 52 writes but never answer OSC 52 reads, so
+	-- g.clipboard = "osc52" would freeze every paste for 10s. Copy on yank only.
+	local osc52_copy = require("vim.ui.clipboard.osc52").copy("+")
+	vim.api.nvim_create_autocmd("TextYankPost", {
+		callback = function()
+			if vim.v.event.operator == "y" then
+				osc52_copy(vim.v.event.regcontents, vim.v.event.regtype)
+			end
+		end,
+	})
+elseif over_ssh then
+	vim.o.clipboard = "unnamedplus"
+	vim.g.clipboard = "osc52"
 end
